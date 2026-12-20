@@ -1,0 +1,1296 @@
+
+/* =========================================================
+   CURESIGHT AI — MODERN HEALTHCARE DASHBOARD
+   Version: 2.2
+   ========================================================= */
+
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+
+:root {
+    --cs-navy: #15354B;
+    --cs-navy-dark: #102A3D;
+    --cs-teal: #138A8A;
+    --cs-teal-dark: #0D7073;
+    --cs-teal-light: #E6F5F4;
+
+    --cs-bg: #F3F6FA;
+    --cs-surface: #FFFFFF;
+    --cs-surface-soft: #F8FAFC;
+
+    --cs-text: #243746;
+    --cs-muted: #718096;
+    --cs-border: #E2EAF0;
+
+    --cs-danger: #D9535D;
+    --cs-warning: #B7791F;
+    --cs-success: #188568;
+
+    --cs-radius-sm: 9px;
+    --cs-radius-md: 14px;
+    --cs-radius-lg: 20px;
+
+    --cs-shadow:
+        0 4px 18px rgba(21, 53, 75, 0.055);
+
+    --cs-shadow-hover:
+        0 10px 28px rgba(21, 53, 75, 0.11);
+
+    --cs-transition:
+        all 0.22s ease;
+}
+
+
+/* ---------- 2. GLOBAL APPLICATION ---------- */
+
+.stApp {
+    background: var(--cs-bg);
+    color: var(--cs-text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[data-testid="stMain"] {
+    overflow-x: hidden;
+}
+
+section[data-testid="stMain"] .block-container {
+    max-width: 1500px !important;
+    width: 100% !important;
+    padding: 2rem 2.5rem 3rem !important;
+}
+
+
+/* ---------- 3. TOP STREAMLIT HEADER ---------- */
+
+header[data-testid="stHeader"] {
+    background: #EAF2F7 !important;
+    border-bottom: 1px solid #DCE7EE !important;
+    backdrop-filter: blur(12px);
+}
+
+header[data-testid="stHeader"] button {
+    color: var(--cs-navy) !important;
+}
+
+[data-testid="stToolbar"] {
+    color: var(--cs-navy) !important;
+}
+
+
+/* ---------- 4. SIDEBAR ---------- */
+
+section[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+    border-right: 1px solid var(--cs-border);
+    min-width: 285px !important;
+    max-width: 285px !important;
+}
+
+section[data-testid="stSidebar"] > div {
+    background: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding: 1.5rem 1.1rem 2rem !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: var(--cs-navy) !important;
+    font-weight: 750 !important;
+}
+
+section[data-testid="stSidebar"] h1 {
+    font-size: 1.45rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: var(--cs-muted);
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: var(--cs-border);
+    margin: 1.2rem 0;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    border-radius: var(--cs-radius-sm);
+    border-color: var(--cs-border);
+    background: var(--cs-surface-soft);
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {
+    border-color: var(--cs-teal);
+    box-shadow: 0 0 0 2px rgba(19, 138, 138, 0.12);
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] {
+    border-radius: var(--cs-radius-md);
+    border-left: 4px solid var(--cs-warning);
+}
+
+
+/* ---------- 5. TYPOGRAPHY ---------- */
+
+h1, h2, h3, h4 {
+    color: var(--cs-navy) !important;
+    letter-spacing: -0.45px;
+}
+
+h1 {
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    font-weight: 750 !important;
+}
+
+p, li, label {
+    color: var(--cs-text);
+    line-height: 1.65;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--cs-muted);
+}
+
+
+/* ---------- 6. DASHBOARD HERO ---------- */
+
+.cs-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 34px;
+    margin: 0 0 28px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #15354B 0%,
+        #1B5369 65%,
+        #138A8A 100%
+    );
+
+    color: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(21, 53, 75, 0.14);
+}
+
+.cs-hero h1 {
+    color: #FFFFFF !important;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: 8px;
+}
+
+.cs-hero p {
+    color: #E3F2F5 !important;
+    max-width: 720px;
+    margin-bottom: 0;
+}
+
+.cs-hero::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -65px;
+    top: -95px;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.035),
+        0 0 0 55px rgba(255,255,255,0.025);
+
+    pointer-events: none;
+}
+
+
+/* ---------- 7. SECTION HEADINGS ---------- */
+
+.cs-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cs-navy);
+    font-size: 1.22rem;
+    font-weight: 750;
+    margin: 1.7rem 0 1rem;
+}
+
+.cs-section-heading span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: var(--cs-teal-light);
+    color: var(--cs-teal-dark);
+    border-radius: 10px;
+}
+
+
+/* ---------- 8. BUTTONS ---------- */
+
+.stButton > button,
+.stDownloadButton > button {
+    min-height: 43px;
+    border-radius: 11px !important;
+    border: 1px solid var(--cs-border) !important;
+    font-weight: 650 !important;
+    transition: var(--cs-transition) !important;
+}
+
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(
+        110deg,
+        var(--cs-teal),
+        var(--cs-teal-dark)
+    ) !important;
+
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(19, 138, 138, 0.19);
+}
+
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="stBaseButton-primary"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(19, 138, 138, 0.26);
+}
+
+.stButton > button:not([kind="primary"]):hover,
+.stDownloadButton > button:hover {
+    border-color: var(--cs-teal) !important;
+    color: var(--cs-teal-dark) !important;
+    background: var(--cs-teal-light) !important;
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline: 3px solid rgba(19, 138, 138, 0.28) !important;
+    outline-offset: 2px;
+}
+
+
+/* ---------- 9. UPLOAD AREA ---------- */
+
+[data-testid="stFileUploader"] {
+    background: var(--cs-surface);
+    border: 1px dashed #AFC6D3;
+    border-radius: var(--cs-radius-lg);
+    padding: 12px;
+    transition: var(--cs-transition);
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--cs-teal);
+    background: #F5FBFB;
+    box-shadow: var(--cs-shadow);
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: #F8FBFD !important;
+    border: 1px dashed #B8CDD8 !important;
+    border-radius: 13px !important;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--cs-teal) !important;
+    background: var(--cs-teal-light) !important;
+}
+
+
+/* ---------- 10. INPUTS AND TEXT AREAS ---------- */
+
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"] > div {
+    border-radius: 11px !important;
+    border-color: var(--cs-border) !important;
+    background: #FFFFFF !important;
+    transition: var(--cs-transition);
+}
+
+[data-baseweb="input"] > div:focus-within,
+[data-baseweb="textarea"] > div:focus-within {
+    border-color: var(--cs-teal) !important;
+    box-shadow: 0 0 0 2px rgba(19, 138, 138, 0.12) !important;
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea {
+    color: var(--cs-text) !important;
+}
+
+[data-testid="stTextArea"] textarea {
+    border-radius: 11px;
+}
+
+
+/* ---------- 11. METRIC CARDS ---------- */
+
+[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    border: 1px solid var(--cs-border) !important;
+    border-radius: var(--cs-radius-md) !important;
+    padding: 17px 18px !important;
+    min-height: 112px;
+    box-shadow: var(--cs-shadow);
+    transition: var(--cs-transition);
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--cs-shadow-hover);
+    border-color: #B8D9D9 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--cs-muted) !important;
+    font-size: 0.83rem !important;
+    font-weight: 650 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--cs-navy) !important;
+    font-size: clamp(1.1rem, 2vw, 1.5rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+
+/* =========================================================
+   12. CURESIGHT — RESULTS TAB NAVIGATION (REDESIGNED)
+   Replaces the old section 12 AND section 22 completely.
+   ========================================================= */
+
+[data-testid="stTabs"] {
+    width: 100%;
+    margin-top: 28px;
+}
+
+/* ---------- Navigation bar ---------- */
+
+[data-testid="stTabs"] [data-baseweb="tab-list"],
+[data-testid="stTabs"] [role="tablist"] {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 14px !important;
+    padding: 12px !important;
+
+    background:
+        radial-gradient(circle at 90% 0%, rgba(101, 214, 204, 0.22), transparent 45%),
+        linear-gradient(120deg, #102A3D 0%, #15354B 55%, #1B5369 100%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 20px !important;
+    box-shadow:
+        0 10px 30px rgba(16, 42, 61, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+
+    overflow-x: auto !important;
+    scrollbar-width: none;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-list"]::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------- Individual tabs ---------- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"],
+[data-testid="stTabs"] button[role="tab"] {
+    position: relative !important;
+    overflow: hidden !important;
+
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 14px 16px 18px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+
+    font-size: 0.97rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    transition:
+        transform 0.25s cubic-bezier(.2, .8, .2, 1),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease !important;
+}
+
+/* Keep text always white and readable */
+[data-testid="stTabs"] button[data-baseweb="tab"],
+[data-testid="stTabs"] button[data-baseweb="tab"] *,
+[data-testid="stTabs"] button[role="tab"],
+[data-testid="stTabs"] button[role="tab"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+[data-testid="stTabs"] button[data-baseweb="tab"] p,
+[data-testid="stTabs"] button[role="tab"] p {
+    font-size: 0.97rem !important;
+    font-weight: inherit !important;
+    margin: 0 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Light sweep that glides across the tab on hover */
+[data-testid="stTabs"] button[data-baseweb="tab"]::before,
+[data-testid="stTabs"] button[role="tab"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.28),
+        transparent
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+/* Bottom indicator bar (grows on hover / selected) */
+[data-testid="stTabs"] button[data-baseweb="tab"]::after,
+[data-testid="stTabs"] button[role="tab"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 0;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #65D6CC, #FFFFFF, #65D6CC);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+    pointer-events: none;
+}
+
+/* ---------- Hover ---------- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"]:hover,
+[data-testid="stTabs"] button[role="tab"]:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: #65D6CC !important;
+    transform: translateY(-3px) !important;
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.22),
+        0 0 0 3px rgba(101, 214, 204, 0.14) !important;
+}
+
+[data-testid="stTabs"] button[data-baseweb="tab"]:hover::before,
+[data-testid="stTabs"] button[role="tab"]:hover::before {
+    left: 130%;
+    transition: left 0.7s ease;
+}
+
+[data-testid="stTabs"] button[data-baseweb="tab"]:hover::after,
+[data-testid="stTabs"] button[role="tab"]:hover::after {
+    width: 34%;
+}
+
+/* ---------- Pressed ---------- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"]:active,
+[data-testid="stTabs"] button[role="tab"]:active {
+    transform: translateY(0) scale(0.97) !important;
+}
+
+/* ---------- Selected tab ---------- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #19A5A2 0%, #138A8A 50%, #0D7073 100%) !important;
+    border: 1px solid #9CF3EA !important;
+    font-weight: 800 !important;
+    transform: translateY(-2px) !important;
+
+    box-shadow:
+        0 10px 26px rgba(19, 138, 138, 0.50),
+        0 0 0 3px rgba(101, 214, 204, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+
+    animation: cs-tab-glow 2.8s ease-in-out infinite;
+}
+
+[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"]::after,
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"]::after {
+    width: 46%;
+}
+
+@keyframes cs-tab-glow {
+    0%, 100% {
+        box-shadow:
+            0 10px 26px rgba(19, 138, 138, 0.45),
+            0 0 0 3px rgba(101, 214, 204, 0.20),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    50% {
+        box-shadow:
+            0 12px 32px rgba(19, 138, 138, 0.65),
+            0 0 0 6px rgba(101, 214, 204, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+}
+
+/* ---------- Hide Streamlit's default indicator ---------- */
+
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"]:focus-visible,
+[data-testid="stTabs"] button[role="tab"]:focus-visible {
+    outline: 3px solid #65D6CC !important;
+    outline-offset: 3px !important;
+}
+
+/* ---------- Tab content ---------- */
+
+[data-testid="stTabContent"] {
+    padding-top: 26px !important;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+    [data-testid="stTabs"] [data-baseweb="tab-list"],
+    [data-testid="stTabs"] [role="tablist"] {
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        padding: 12px 10px 16px !important;
+    }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"] p,
+    [data-testid="stTabs"] button[role="tab"] p {
+        font-size: 0.86rem !important;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    [data-testid="stTabs"] [data-baseweb="tab-list"],
+    [data-testid="stTabs"] [role="tablist"] {
+        justify-content: flex-start !important;
+        gap: 9px !important;
+        padding: 9px !important;
+        border-radius: 16px !important;
+    }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+        min-height: 54px !important;
+        padding: 11px 16px 16px !important;
+    }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"] p,
+    [data-testid="stTabs"] button[role="tab"] p {
+        font-size: 0.82rem !important;
+    }
+
+    [data-testid="stTabContent"] {
+        padding-top: 19px !important;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stTabs"] button[data-baseweb="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"]::before,
+    [data-testid="stTabs"] button[role="tab"]::before {
+        display: none;
+    }
+}
+
+/* ---------- 13. CONTAINERS / CARDS ---------- */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--cs-radius-md) !important;
+    border-color: var(--cs-border) !important;
+    background: #FFFFFF;
+    box-shadow: var(--cs-shadow);
+    transition: var(--cs-transition);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: #C7DDDF !important;
+}
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--cs-border) !important;
+    border-radius: var(--cs-radius-md) !important;
+    background: #FFFFFF !important;
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    font-weight: 650;
+    color: var(--cs-navy);
+}
+
+
+/* ---------- 14. ALERTS ---------- */
+
+[data-testid="stAlert"] {
+    border-radius: var(--cs-radius-md) !important;
+    padding: 14px 16px !important;
+    border-left-width: 4px !important;
+}
+
+
+/* ---------- 15. DATA TABLE ---------- */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--cs-border);
+    border-radius: var(--cs-radius-md);
+    overflow: hidden;
+    box-shadow: var(--cs-shadow);
+}
+
+[data-testid="stDataFrame"] th {
+    background: #EAF2F7 !important;
+    color: var(--cs-navy) !important;
+    font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   16. CURESIGHT FLOATING CHAT ASSISTANT
+   ========================================================= */
+
+/* MAIN CHAT PANEL */
+
+.st-key-cs_chat_widget {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 20px !important;
+    top: auto !important;
+    left: auto !important;
+
+    z-index: 9999 !important;
+
+    width: 380px !important;
+    max-width: calc(100vw - 32px) !important;
+    height: 540px !important;
+    max-height: calc(100vh - 100px) !important;
+
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+
+    padding: 14px !important;
+
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7ED !important;
+    border-radius: 20px !important;
+
+    box-shadow:
+        0 18px 55px rgba(15, 42, 61, 0.20),
+        0 3px 10px rgba(15, 42, 61, 0.06) !important;
+
+    overflow: hidden !important;
+}
+
+/* CONTROL SPACING INSIDE CHAT */
+
+.st-key-cs_chat_widget [data-testid="stVerticalBlock"] {
+    gap: 7px !important;
+}
+
+/* CHAT HEADER */
+
+.cs-floating-title {
+    color: var(--cs-navy) !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.35px;
+    line-height: 1.35 !important;
+}
+
+.cs-floating-subtitle {
+    color: var(--cs-muted) !important;
+    font-size: 11px !important;
+    margin-top: 6px !important;
+    line-height: 1.4 !important;
+}
+
+/* HEADER COLUMNS */
+
+.st-key-cs_chat_widget [data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+/* CLOSE BUTTON */
+
+.st-key-floating_chat_close {
+    display: flex !important;
+    justify-content: flex-end !important;
+}
+
+.st-key-floating_chat_close button {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+
+    border-radius: 10px !important;
+    border: 1px solid #E6EDF2 !important;
+
+    background: #F5F8FA !important;
+    color: var(--cs-navy) !important;
+
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+.st-key-floating_chat_close button:hover {
+    background: #FFF0F0 !important;
+    border-color: #F1C6C6 !important;
+    color: #C34450 !important;
+}
+
+/* CHAT DIVIDER */
+
+.st-key-cs_chat_widget hr {
+    border-color: #E8EEF2 !important;
+    margin: 2px 0 !important;
+}
+
+/* CLEAR CONVERSATION */
+
+.st-key-floating_chat_clear button {
+    width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+
+    padding: 4px 10px !important;
+
+    background: #F5F8FA !important;
+    border: 1px solid #E5EDF2 !important;
+    border-radius: 9px !important;
+
+    color: #627789 !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+}
+
+.st-key-floating_chat_clear button:hover {
+    background: #FFF0F0 !important;
+    color: #C34450 !important;
+    border-color: #F1C6C6 !important;
+}
+
+/* DOCUMENT STATUS */
+
+.st-key-cs_chat_widget [data-testid="stCaptionContainer"] {
+    font-size: 10px !important;
+    color: #718096 !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+}
+
+/* CHAT HISTORY */
+
+.st-key-cs_chat_messages {
+    flex: 1 1 0 !important;
+    min-height: 120px !important;
+    max-height: none !important;
+    height: auto !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background: #F5F8FA !important;
+    border: 1px solid #E6EDF2 !important;
+    border-radius: 13px !important;
+
+    padding: 9px !important;
+    margin: 0 !important;
+}
+
+/* CHAT HISTORY SCROLLBAR */
+
+.st-key-cs_chat_messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.st-key-cs_chat_messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.st-key-cs_chat_messages::-webkit-scrollbar-thumb {
+    background: #CBD8E0;
+    border-radius: 10px;
+}
+
+/* MESSAGE BUBBLES */
+
+.st-key-cs_chat_widget [data-testid="stChatMessage"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E6EDF2 !important;
+    border-radius: 11px !important;
+
+    padding: 8px 9px !important;
+    margin: 4px 0 7px !important;
+
+    box-shadow: 0 2px 5px rgba(21, 53, 75, 0.035);
+}
+
+.st-key-cs_chat_widget [data-testid="stChatMessageContent"] {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.st-key-cs_chat_widget [data-testid="stChatMessageContent"] p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 4px !important;
+}
+
+/* CHAT FORM */
+
+.st-key-floating_chat_form {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.st-key-floating_chat_form [data-testid="stForm"] {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* INPUT FIELD */
+
+.st-key-floating_chat_form [data-testid="stTextInput"] {
+    margin: 0 0 5px !important;
+}
+
+.st-key-floating_chat_form [data-testid="stTextInput"] input {
+    height: 40px !important;
+    min-height: 40px !important;
+
+    background: #F8FAFC !important;
+    border: 1px solid #DCE7ED !important;
+    border-radius: 10px !important;
+
+    color: var(--cs-text) !important;
+    font-size: 12px !important;
+
+    padding: 0 12px !important;
+}
+
+.st-key-floating_chat_form [data-testid="stTextInput"] input:focus {
+    border-color: var(--cs-teal) !important;
+    box-shadow: 0 0 0 3px rgba(19, 138, 138, 0.10) !important;
+}
+
+/* SEND BUTTON */
+
+.st-key-floating_chat_form [data-testid="stFormSubmitButton"] {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.st-key-floating_chat_form [data-testid="stFormSubmitButton"] button {
+    width: 100% !important;
+    height: 39px !important;
+    min-height: 39px !important;
+
+    padding: 5px 12px !important;
+
+    background: linear-gradient(
+        110deg,
+        #138A8A,
+        #0D7073
+    ) !important;
+
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+
+    font-size: 12px !important;
+    font-weight: 750 !important;
+
+    box-shadow: 0 4px 12px rgba(19, 138, 138, 0.18);
+    transition: var(--cs-transition);
+}
+
+.st-key-floating_chat_form [data-testid="stFormSubmitButton"] button:hover {
+    background: linear-gradient(
+        110deg,
+        #0D7073,
+        #095B60
+    ) !important;
+
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+/* CLOSED CHAT PANEL */
+
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker) {
+    width: 72px !important;
+    height: 72px !important;
+    min-height: 72px !important;
+
+    right: 22px !important;
+    bottom: 20px !important;
+    top: auto !important;
+
+    display: block !important;
+
+    padding: 0 !important;
+    overflow: visible !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* HIDE ONLY THE CLOSED-STATE MARKER */
+
+.st-key-cs_chat_widget [data-testid="stElementContainer"]:has(.cs-chat-closed-marker) {
+    display: none !important;
+}
+
+/* FLOATING CHAT ICON */
+
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker)
+.st-key-floating_chat_open {
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
+}
+
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker)
+.st-key-floating_chat_open button {
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: linear-gradient(
+        135deg,
+        #15354B,
+        #138A8A
+    ) !important;
+
+    color: #FFFFFF !important;
+    border: 3px solid #FFFFFF !important;
+    border-radius: 50% !important;
+
+    font-size: 30px !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    box-shadow: 0 7px 22px rgba(19, 138, 138, 0.30) !important;
+}
+
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker)
+.st-key-floating_chat_open button span,
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker)
+.st-key-floating_chat_open button p {
+    display: inline !important;
+    color: #FFFFFF !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.st-key-cs_chat_widget:has(.cs-chat-closed-marker)
+.st-key-floating_chat_open button:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+/* CHAT OPEN ANIMATION */
+
+@keyframes cs-chat-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.st-key-cs_chat_widget:not(:has(.cs-chat-closed-marker)) {
+    animation: cs-chat-enter 0.22s ease-out;
+}
+
+
+/* ---------- 17. DIVIDERS ---------- */
+
+hr {
+    border-color: var(--cs-border) !important;
+}
+
+
+/* ---------- 18. DASHBOARD ANIMATIONS ---------- */
+
+@keyframes cs-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cs-soft-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(19, 138, 138, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(19, 138, 138, 0);
+    }
+}
+
+[data-testid="stTabContent"] {
+    animation: cs-fade-in 0.35s ease both;
+}
+
+.cs-hero {
+    animation: cs-fade-in 0.5s ease both;
+}
+
+.cs-chat-pulse {
+    animation: cs-soft-pulse 2.2s infinite;
+}
+
+
+/* ---------- 19. RESPONSIVE: TABLETS ---------- */
+
+@media (max-width: 1024px) {
+
+    section[data-testid="stMain"] .block-container {
+        padding: 1.5rem 1.4rem 2.5rem !important;
+    }
+
+    section[data-testid="stSidebar"] {
+        min-width: 260px !important;
+        max-width: 260px !important;
+    }
+}
+
+
+/* ---------- 20. RESPONSIVE: MOBILE ---------- */
+
+@media (max-width: 768px) {
+
+    section[data-testid="stMain"] .block-container {
+        padding: 1rem 0.85rem 2rem !important;
+    }
+
+    .cs-hero {
+        padding: 23px 20px;
+        border-radius: 16px;
+    }
+
+    .cs-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px !important;
+        min-height: 90px;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.05rem !important;
+    }
+
+    /* MOBILE CHAT WINDOW */
+
+    .st-key-cs_chat_widget:not(:has(.cs-chat-closed-marker)) {
+        position: fixed !important;
+
+        width: calc(100vw - 24px) !important;
+        max-width: 420px !important;
+
+        height: min(540px, calc(100vh - 90px)) !important;
+        max-height: calc(100vh - 90px) !important;
+
+        right: 12px !important;
+        bottom: 12px !important;
+        top: auto !important;
+        left: auto !important;
+    }
+
+    .st-key-cs_chat_widget:has(.cs-chat-closed-marker) {
+        width: 72px !important;
+        height: 72px !important;
+
+        right: 12px !important;
+        bottom: 12px !important;
+        top: auto !important;
+    }
+}
+
+
+/* ---------- 21. ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   22. FINAL RESULTS TAB TEXT COLOR OVERRIDE
+   Keep this section at the very bottom of the stylesheet.
+   ========================================================= */
+
+[data-testid="stTabs"] button[data-baseweb="tab"],
+[data-testid="stTabs"] button[data-baseweb="tab"] *,
+[data-testid="stTabs"] button[role="tab"],
+[data-testid="stTabs"] button[role="tab"] *,
+[data-testid="stTabs"] button[aria-selected="true"],
+[data-testid="stTabs"] button[aria-selected="true"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* =========================================================
+   FINAL TAB OVERRIDE — paste at the VERY BOTTOM of style.css
+   High specificity so nothing earlier can beat it.
+   ========================================================= */
+
+/* Remove Streamlit's default red underline */
+html body [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+html body [data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+/* Tab text: always white, fully opaque */
+html body [data-testid="stTabs"] button[role="tab"],
+html body [data-testid="stTabs"] button[role="tab"] *,
+html body [data-testid="stTabs"] button[role="tab"] p,
+html body [data-testid="stTabs"] button[role="tab"] span,
+html body [data-testid="stTabs"] button[role="tab"] div,
+html body [data-testid="stTabs"] button[role="tab"] [data-testid="stMarkdownContainer"] p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    font-size: 0.97rem !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Tab button look (visible card on the dark bar) */
+html body [data-testid="stTabs"] button[role="tab"] {
+    flex: 1 1 0 !important;
+    min-height: 62px !important;
+    padding: 14px 16px !important;
+    margin: 0 !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    border-radius: 14px !important;
+    opacity: 1 !important;
+    transition: transform .25s ease, background .25s ease,
+                border-color .25s ease, box-shadow .25s ease !important;
+}
+
+/* Hover */
+html body [data-testid="stTabs"] button[role="tab"]:hover {
+    background: rgba(255, 255, 255, 0.26) !important;
+    border-color: #65D6CC !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Selected */
+html body [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #19A5A2 0%, #138A8A 50%, #0D7073 100%) !important;
+    border: 1px solid #9CF3EA !important;
+    border-bottom: 4px solid #FFFFFF !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 26px rgba(19, 138, 138, 0.55),
+                0 0 0 3px rgba(101, 214, 204, 0.25) !important;
+}
+
+html body [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+html body [data-testid="stTabs"] button[role="tab"][aria-selected="true"] * {
+    font-weight: 800 !important;
+}
